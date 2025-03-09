@@ -45,12 +45,12 @@ const getUsers = routeManager.endpoint({
     * StatusCodes, e.g. 200, 400, 404
 
 ## Defining a Route Group
-Groups are the next layer for the RouteManager. These allow you to group together endpoints by common entities, for example: users
-* getUser
-* getUsers
-* createUser
-* updateUser
-* deleteUser
+Groups are the next layer for the RouteManager. These allow you to group together endpoints by a common entity, for example: https:\/\/my-api.com\/v1``/users``. For the users namespace you want to declare this group of operations.
+* getUser - ``GET`` - Get a single user
+* getUsers - ``GET`` - Search users
+* createUser - ``POST`` - Create a new user
+* updateUser - ``PUT`` - Update an existing user
+* deleteUser - ``DELETE`` - Delete an existing user
 
 You simply provide an array of your created endpoints to the function ``endpointGroup``.
 ```typescript
