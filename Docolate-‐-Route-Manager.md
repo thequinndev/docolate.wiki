@@ -33,13 +33,13 @@ const getUsers = routeManager.endpoint({
 })
 ```
 ### Route Components
-* operationId - ``string`` - a unique ID that describes this endpoint's operation. 
+* operationId - ``string`` - ``[required]`` - a unique ID that describes this endpoint's operation. 
     * This will also be used for targeting this endpoint when documenting or implementing it.
-* method - ``string`` - http method - one of get/post/put/patch/delete
-* path - ``string`` - the path for your endpoint - must contain a leading /
-* accepts - ``object`` - an object containing 3 keys: path, query, body - representing path parameters, query parameters and the request body.
-    * path - ``ZodObject`` - each key of the zod object represents a valid path variable
-    * query - ``ZodObject`` - each key of the zod object represents a valid query parameter
-    * body - ``ZodObject`` - represents the request body
-* responses - ``Record<StatusCodes, ZodAny>`` - an object where each key is a response status code mapped to a zod schema
+* method - ``string`` - ``[required]`` - http method - one of get/post/put/patch/delete
+* path - ``string`` - ``[required]`` - the path for your endpoint - must contain a leading /
+* accepts - ``object`` - ``[optional]`` - an object containing 3 keys: path, query, body - representing path parameters, query parameters and the request body.
+    * path - ``ZodObject`` - ``[optional]`` - each key of the zod object represents a valid path variable
+    * query - ``ZodObject`` - ``[optional]`` - each key of the zod object represents a valid query parameter
+    * body - ``ZodObject`` - ``[optional]`` - represents the request body
+* returns - ``Record<StatusCodes, ZodAny>`` - ``[required]`` - an object where each key is a response status code mapped to a zod schema (what the endpoint returns)
     * StatusCodes, e.g. 200, 400, 404
