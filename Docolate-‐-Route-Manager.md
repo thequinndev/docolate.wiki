@@ -64,23 +64,3 @@ const userGroup = routeManager.endpointGroup([
     deleteUser,
 ])
 ```
-### Base Path
-You can also optionally include a base path to all endpoints in the group.
-```typescript
-const userGroup = routeManager.endpointGroup([
-    ...
-    getUsers,
-    ...
-], '/users')
-```
-Then your endpoints no longer require their own namespace bases
-```typescript
-const getUsers = routeManager.endpoint({
-    operationId: 'getUsers',
-    method: 'get',
-    // path: '/users',
-    // becomes just ''
-    path: '',
-    ...
-})
-```
