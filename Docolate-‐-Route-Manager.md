@@ -22,7 +22,8 @@ const getUsers = routeManager.endpoint({
     path: '/users',
     accepts: {
         query: z.object({
-            userId: z.number()
+            name: z.string(),
+            dateOfBirth: z.string().date(),
         })
     },
     returns: {
