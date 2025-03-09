@@ -41,3 +41,5 @@ const getUsers = routeManager.endpoint({
     * path - ``ZodObject`` - each key of the zod object represents a valid path variable
     * query - ``ZodObject`` - each key of the zod object represents a valid query parameter
     * body - ``ZodObject`` - represents the request body
+* responses - ``Record<StatusCodes, ZodAny>`` - an object where each key is a response status code mapped to a zod schema
+    * StatusCodes, e.g. 200, 400, 404
