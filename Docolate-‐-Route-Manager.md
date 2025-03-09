@@ -43,3 +43,22 @@ const getUsers = routeManager.endpoint({
     * body - ``ZodObject`` - ``[optional]`` - represents the request body
 * returns - ``Record<StatusCodes, ZodAny>`` - ``[required]`` - an object where each key is a response status code mapped to a zod schema (what the endpoint returns)
     * StatusCodes, e.g. 200, 400, 404
+
+## Defining a Route Group
+Groups are the next layer for the RouteManager. These allow you to group together endpoints by common entities, for example: users
+* getUser
+* getUsers
+* createUser
+* updateUser
+* deleteUser
+
+You simply provide an array of your created endpoints to the function ``endpointGroup``.
+```typescript
+const userGroup = routeManager.endpointGroup([
+    getUser,
+    getUsers,
+    createUser,
+    updateUser,
+    deleteUser,
+])
+```
