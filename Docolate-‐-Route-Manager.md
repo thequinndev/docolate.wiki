@@ -3,6 +3,8 @@
 ```
 npm i @thequinndev/docolate
 ```
+> Throughout this documentation the words, endpoint, route or operation can be used interchangeably. They all refer to a HTTP endpoint.
+
 ## Defining a Route
 ```typescript
 // Import RouteManager from the route-manager module
