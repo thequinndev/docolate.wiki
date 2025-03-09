@@ -33,11 +33,11 @@ const getUsers = routeManager.endpoint({
 })
 ```
 ### Route Components
-* operationId - string - a unique ID that describes this endpoint's operation. 
+* operationId - ``string`` - a unique ID that describes this endpoint's operation. 
     * This will also be used for targeting this endpoint when documenting or implementing it.
-* method - string - http method - one of get/post/put/patch/delete
-* path - string - the path for your endpoint - must contain a leading /
-* accepts - object - an object containing 3 keys: path, query, body - representing path parameters, query parameters and the request body.
-    * path - ZodObject - each key of the zod object represents a valid path variable
-    * query - ZodObject - each key of the zod object represents a valid query parameter
-    * body - ZodObject - represents the request body
+* method - ``string`` - http method - one of get/post/put/patch/delete
+* path - ``string`` - the path for your endpoint - must contain a leading /
+* accepts - ``object`` - an object containing 3 keys: path, query, body - representing path parameters, query parameters and the request body.
+    * path - ``ZodObject`` - each key of the zod object represents a valid path variable
+    * query - ``ZodObject`` - each key of the zod object represents a valid query parameter
+    * body - ``ZodObject`` - represents the request body
