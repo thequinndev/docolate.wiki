@@ -126,5 +126,8 @@ The ``endpointGroup`` parameter is a list of endpoints created using the ``Route
 #### Annotation Values
 The ``annotations`` parameter is where you can annotate the operations in your group. It is optional, however as you may know if you have dealt with OpenAPI, there is some **mandatory metadata**, so you _will_ need to specify this.
 * **path** - ``object`` - ``[optional]`` - Refers to the additional annotation values for https://swagger.io/specification/#path-item-object
-    * **description** - ``string`` - ``[required]`` - The path's description
+    * **description** - ``string`` - ``[optional]`` - The path's description
     * **summary** - ``string`` - ``[optional]`` - The path's optional summary
+* **operations** - ``object`` - ``[optional]`` - A key value pair of your operation IDs to operation annotations
+    * All metadata provided [here](https://swagger.io/specification/#operation-object) is included, **except for the following which are inferred from your zod schemas**:
+        * operationId, parameters, requestBody, responses <-- These are excluded
