@@ -58,6 +58,7 @@ const componentFactory = ComponentFactory({
     // Query parameters are generally optional, whereas path is generally required.
     // If you derive both off one zod schema you will be disappointed in one way or another
     parameters: [
+        // Think of each of these like #/components/parameters/{Item}
         'PathUserId',
         'QueryUserName'
     ]
