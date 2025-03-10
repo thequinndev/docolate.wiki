@@ -72,19 +72,87 @@ const userApiManager = OpenAPIManager({
 
 // Pass in the endpoint group
 userApiManager.addEndpointGroup(userGroup, {
-  // Select each of the operations by operationId to annotate them (the ID will autocomplete for you)
-  getUser: {
-    path: {
-      description: "Get a single user by their user ID",
-      summary: "Get a single user"
+    paths: {
+        '/users': {
+            description: 'Top level user path'
+        },
+        '/users/{userId}': {
+            description: 'Top level user by ID path'
+        }
     },
-  },
-  getUsers: {
-    path: {
-      description: "Get users by name and date of birth",
-      summary: "Search users"
-    },
-  }
+    operations: {
+        // Select each of the operations by operationId to annotate them (the ID will autocomplete for you)
+        getUser: {
+            // Provide operation metadata
+            operation: {
+                description: "Get a single user by their user ID",
+                summary: "Get a single user",
+                deprecated: true
+            },
+            // You can define metadata for your responses
+            responses: {
+                200: {
+                    description: 'A successful response',
+                    // You can define examples (these will be type safe)
+                    examples: {
+                        example1: {
+                            id: 123,
+                            name: 'John Smith',
+                            dateOfBirth: '1987-02-14'
+                        }
+                    }
+                }
+            }
+        },
+        getUsers: {
+            operation: {
+                description: "Get users by name and date of birth",
+                summary: "Search users"
+            },
+            // You can define metadata for your responses
+            responses: {
+                200: {
+                    description: 'A successful response',
+                    // You can define examples (these will be type safe)
+                    examples: {
+                        singleUser: [{
+                            id: 123,
+                            name: 'John Smith',
+                            dateOfBirth: '1987-02-14'
+                        }]
+                    }
+                }
+            }
+        },
+        createUser: {
+            operation: {
+                description: "Create a new user",
+                summary: "Create user"
+            },
+            // You can define the requestBody metadata here if it exists
+            requestBody: {
+                // You can define an example (this will be type safe)
+                example: {
+                    name: 'John Smith',
+                    dateOfBirth: '1987-02-14'
+                }
+            },
+            // You can define metadata for your responses
+            responses: {
+                200: {
+                    description: 'A successful response',
+                    // You can define examples (these will be type safe)
+                    examples: {
+                        example1: {
+                            id: 123,
+                            name: 'John Smith',
+                            dateOfBirth: '1987-02-14'
+                        }
+                    }
+                }
+            }
+        }
+    }
 })
 ```
 ### Annotation Values
