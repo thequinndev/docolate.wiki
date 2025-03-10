@@ -129,8 +129,8 @@ The ``annotations`` parameter is where you can annotate the operations in your g
     * **description** - ``string`` - ``[optional]`` - The path's description
     * **summary** - ``string`` - ``[optional]`` - The path's optional summary
 * **operations** - ``object`` - ``[optional]`` - A key value pair of your operation IDs to operation annotations
-    * All metadata provided [here](https://swagger.io/specification/#operation-object) is included, **except for the following which are inferred from your zod schemas**:
+    * **operation** - ``object`` - ``[optional]`` - All metadata provided [here](https://swagger.io/specification/#operation-object) is included, **except for the following which are inferred from your zod schemas**:
         * ``operationId``, ``parameters``, ``requestBody``, ``responses`` <-- These are excluded
             * ``requestBody`` and ``responses`` are annotated separately
-* **requestBody** - ``object`` - [optional] - All metadata provided [here](https://swagger.io/specification/#request-body-object)
-    * ``example`` and ``examples`` are also included here and will become type safe. These examples will be added to the ``content`` object.
+    * **requestBody** - ``object`` - [optional] - All metadata provided [here](https://swagger.io/specification/#request-body-object)
+        * ``example`` and ``examples`` are also included here and will become type safe. These examples will be added to the ``content`` object.
