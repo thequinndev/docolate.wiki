@@ -34,5 +34,13 @@ const userSchema = componentFactory.makeSchema(z.object({
 }), 'User')
 
 ```
+### Important note on arrays
+This library doesn't currently support arrays AS components. However, arrays OF components are OK.
+```typescript
+// Instead of:
+const entityArray = componentFactory.makeSchema(z.object(...).array(), 'Entity')
 
+// Use:
+const entityArray = componentFactory.makeSchema(z.object(...), 'Entity').array()
+```
 
