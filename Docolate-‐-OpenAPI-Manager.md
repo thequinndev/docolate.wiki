@@ -246,8 +246,10 @@ userApiManager.addEndpointGroup(userGroup, {
 ```
 
 ### OpenAPISpecCompiler
+The ``OpenAPISpecCompiler`` will compile the main body of an OpenAPI spec document which as many previously defined specs as you want. It will merged together all paths and components.
+> Components??? these will be mentioned in more detail in the next section.
 ```typescript
-const compiler = OpenAPISpecCompiler({
+const myDocument = OpenAPISpecCompiler({
     // Once again specify your base version so the next specFile key will infer correctly
     version: '3.0',
     // This is the bare minimum data you must provide to build a valid spec file.
@@ -266,5 +268,7 @@ const compiler = OpenAPISpecCompiler({
 }).build({
     failOnError: false,
 })
+
+
 
 ```
