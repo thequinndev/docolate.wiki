@@ -140,8 +140,25 @@ The ``annotations`` parameter is where you can annotate the operations in your g
             * ``example`` and ``examples`` are also included here and will become type safe. These examples will be added to the ``content``  
 
 
+## Compiling the OpenAPI spec file
+You might be reading this and wondering, how will this make a valid spec file? It's missing half the document.
+
+Up until now we have only dealt with the ``paths`` portion of the spec, and this is intentional. These are the functional portion of the API so they have been abstracted away from the spec file so they can be compiled in a more modular way.
+
+Consider these use cases
+* You have a very large spec file and want to break it down into more manageable pieces
+    * This is also a consideration for inference, as large objects can put a strain on the typescript compiler
+* You want to have back-office and public endpoints
+   * This isn't something natively offered by an OpenAPI spec, but it can be done using this method
+   * You would declare each of these in their own documents using ``OpenAPIManager`` then compile them later
+        * You could compile 3 different spec files, public, private or public&private
+* You want to break down your spec files by namespace
+    * customer endpoints
+    * company endpoints
+
+This is where the ``OpenAPISpecCompiler`` will come in.
 ### Fuller Example
-Here is a more complete annotation example, including ``deprecation``, ``examples``, ``requestBody`` and ``paths`` annotation
+First, here is a more complete annotation example, including ``deprecation``, ``examples``, ``requestBody`` and ``paths`` annotation. This will be used to build the final spec file.
 ```typescript
 userApiManager.addEndpointGroup(userGroup, {
     paths: {
@@ -225,6 +242,29 @@ userApiManager.addEndpointGroup(userGroup, {
             }
         }
     }
+})
+```
+
+### OpenAPISpecCompiler
+```typescript
+const compiler = OpenAPISpecCompiler({
+    // Once again specify your base version so the next specFile key will infer correctly
+    version: '3.0',
+    // This is the bare minimum data you must provide to build a valid spec file.
+    specFile: {
+        openapi: '3.0.0',
+        info: {
+           title: 'Documenation Example',
+           version: '1.0.0'
+        }
+    },
+    // Provide a list of OpenAPI managers
+    openApiManagers: [
+        // From the full example above
+        userApiManager
+    ]
+}).build({
+    failOnError: false,
 })
 
 ```
