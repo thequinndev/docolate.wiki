@@ -1,0 +1,1 @@
+# OpenAPI Manager - Handling Components
