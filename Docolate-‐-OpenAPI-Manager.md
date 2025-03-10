@@ -281,7 +281,7 @@ import fs from 'fs'
 
 fs.writeFileSync(__dirname + '/openapi.json', JSON.stringify(document, null, 2))
 ```
-### The build errors
+### The Build Errors
 The builder offers a very light error checker that ensures you have:
 - provided all the metadata you need for a bare minimum valid spec file
 - provided all the parameters you claimed you have
