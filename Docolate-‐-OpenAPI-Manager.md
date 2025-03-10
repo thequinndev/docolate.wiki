@@ -140,6 +140,7 @@ The ``annotations`` parameter is where you can annotate the operations in your g
             * ``example`` and ``examples`` are also included here and will become type safe. These examples will be added to the ``content``  
 
 
+### Fuller Example
 Here is a more complete annotation example, including ``deprecation``, ``examples`` and ``paths`` annotation
 ```typescript
 userApiManager.addEndpointGroup(userGroup, {
