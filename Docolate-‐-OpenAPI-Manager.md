@@ -76,7 +76,8 @@ const userApiManager = OpenAPIManager({
 
 ```
 
-Now we get to the documentation.
+Now we get to the documentation. Below is the _bare minimum_ that will allow you to pass OpenAPI validation and have a valid spec file paths body. This will be explained in more detail below, along with additional metadata you can include.
+
 ```typescript
 // Pass in the endpoint group
 userApiManager.addEndpointGroup(userGroup, {
