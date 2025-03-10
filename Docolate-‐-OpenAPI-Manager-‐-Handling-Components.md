@@ -34,6 +34,24 @@ const userSchema = componentFactory.makeSchema(z.object({
     description: z.string(),
 }), 'User')
 
+const updateUser = routeManager.endpoint({
+    operationId: 'updateUser',
+    path: '/users/{userId}',
+    method: 'put',
+    accepts: {
+        path: z.object({
+            userId: userSchema.shape.id
+        }),
+        body: userSchema // Used here <<<<----------
+    },
+    returns: {
+        200: userSchema, // Used here <<<<----------
+        400: errorSchema.array(), // Used here <<<<----------
+        404: errorSchema.array(), // Used here <<<<----------
+        500: error500
+    }
+})
+
 ```
 ### Important note on arrays
 This library doesn't currently support arrays AS component schemas. However, arrays OF component schemas are OK.
