@@ -76,7 +76,7 @@ const userApiManager = OpenAPIManager({
 
 ```
 
-Now we get to the documentation. Below is the _bare minimum_ that will allow you to pass OpenAPI validation and have a valid spec file paths body. This will be explained in more detail below, along with additional metadata you can include.
+Now we get to the documentation. Below is the _bare minimum_ that will allow you to pass OpenAPI validation for the ``paths`` section of the spec file. This will be explained in more detail below, along with additional metadata you can include.
 
 ```typescript
 // Pass in the endpoint group
@@ -120,7 +120,11 @@ userApiManager.addEndpointGroup(userGroup, {
     }
 })
 ```
-### Annotation Values
+### OpenAPIManager.addEndpointGroup(endpointGroup, annotations?)
+#### endpointGroup
+The ``endpointGroup`` parameter is a list of endpoints created using the ``RouteManager.endpointGroup()`` function.
+#### Annotation Values
+The ``annotations`` parameter is where you can annotate the operations in your group. It is optional, however as you may know if you have dealt with OpenAPI, there is some **mandatory metadata**, so you _will_ need to specify this.
 * **path** - ``object`` - ``[optional]`` - Refers to the additional annotation values for https://swagger.io/specification/#path-item-object
     * **description** - ``string`` - ``[required]`` - The path's description
     * **summary** - ``string`` - ``[optional]`` - The path's optional summary
