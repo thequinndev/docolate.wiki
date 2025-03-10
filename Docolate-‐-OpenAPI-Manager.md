@@ -281,9 +281,16 @@ import fs from 'fs'
 
 fs.writeFileSync(__dirname + '/openapi.json', JSON.stringify(document, null, 2))
 ```
+### The build errors
+The builder offers a very light error checker that ensures you have:
+- provided all the metadata you need for a bare minimum valid spec file
+- provided all the parameters you claimed you have
+    * for example ``/user/{userId}`` - you MUST have a path parameter named ``userId`` and vice versa.
+
+> failOnError: true will throw an exception on any errors, otherwise they will just be console.logged at the end for your consideration.
 
 ### The Output
-Now you end up with a beautiful document that looks like this.
+Now you end up with a beautiful document that looks like this. In [this section](https://github.com/thequinndev/docolate/wiki/Docolate-%E2%80%90-OpenAPI-Manager-%E2%80%90-Handling-Components) we will discuss how you can re-use your objects as components.
 ```json
 {
   "openapi": "3.0.0",
