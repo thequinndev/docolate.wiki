@@ -253,7 +253,7 @@ userApiManager.addEndpointGroup(userGroup, {
 
 ### OpenAPISpecCompiler
 The ``OpenAPISpecCompiler`` will compile the main body of an OpenAPI spec document which as many previously defined specs as you want. It will merged together all paths and components.
-> Components??? these will be mentioned in more detail in the next section.
+> Components??? these will be mentioned in more detail [here](https://github.com/thequinndev/docolate/wiki/Docolate-%E2%80%90-OpenAPI-Manager-%E2%80%90-Handling-Components).
 ```typescript
 const myDocument = OpenAPISpecCompiler({
     // Once again specify your base version so the next specFile key will infer correctly
