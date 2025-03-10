@@ -141,7 +141,7 @@ The ``annotations`` parameter is where you can annotate the operations in your g
 
 
 ### Fuller Example
-Here is a more complete annotation example, including ``deprecation``, ``examples`` and ``paths`` annotation
+Here is a more complete annotation example, including ``deprecation``, ``examples``, ``requestBody`` and ``paths`` annotation
 ```typescript
 userApiManager.addEndpointGroup(userGroup, {
     paths: {
