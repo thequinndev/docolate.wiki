@@ -71,7 +71,7 @@ const userApiManager = OpenAPIManager({
     version: '3.0'
 })
 
-// Chain documentation into the api manager
+// As you add the endpoint groups, you can also add metadata annotations
 userApiManager
 .addEndpointGroup(userGroup) // Pass in the endpoint group
 .withAnnotation('getUsers', { // Select one of the operations by operationId to annotate (the ID will autocomplete for you)
@@ -79,6 +79,23 @@ userApiManager
         description: ''
     }
 })
-.
 
+// Pass in the endpoint group
+userApiManager.addEndpointGroup(userGroup, {
+  // Select each of the operations by operationId to annotate them (the ID will autocomplete for you)
+  getUser: {
+    path: {
+      description: "Get a single user by their user ID",
+    },
+  },
+  getUsers: {
+    path: {
+      description: "Get users by name and date of birth",
+    },
+  }
+})
 ```
+### Annotation Values
+* **path** - ``object`` - ``[optional]`` - Refers to the additional annotation values for https://swagger.io/specification/#path-item-object
+    * **description** - ``string`` - ``[required]`` - The path's description
+    * **summary** - ``string`` - ``[optional]`` - The path's optional summary
