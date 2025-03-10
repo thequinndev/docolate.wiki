@@ -185,9 +185,11 @@ userApiManager.addEndpointGroup(userGroup, {
                     // You can define examples (these will be type safe)
                     examples: {
                         example1: {
-                            id: 123,
-                            name: 'John Smith',
-                            dateOfBirth: '1987-02-14'
+                            value: {
+                                id: 123,
+                                name: 'John Smith',
+                                dateOfBirth: '1987-02-14'
+                            }
                         }
                     }
                 }
@@ -204,11 +206,13 @@ userApiManager.addEndpointGroup(userGroup, {
                     description: 'A successful response',
                     // You can define examples (these will be type safe)
                     examples: {
-                        singleUser: [{
-                            id: 123,
-                            name: 'John Smith',
-                            dateOfBirth: '1987-02-14'
-                        }]
+                        singleUser: {
+                            value: [{
+                                id: 123,
+                                name: 'John Smith',
+                                dateOfBirth: '1987-02-14'
+                            }]
+                        }
                     }
                 }
             }
@@ -233,9 +237,11 @@ userApiManager.addEndpointGroup(userGroup, {
                     // You can define examples (these will be type safe)
                     examples: {
                         example1: {
-                            id: 123,
-                            name: 'John Smith',
-                            dateOfBirth: '1987-02-14'
+                            value: {
+                                id: 123,
+                                name: 'John Smith',
+                                dateOfBirth: '1987-02-14'
+                            }
                         }
                     }
                 }
@@ -266,9 +272,223 @@ const myDocument = OpenAPISpecCompiler({
         userApiManager
     ]
 }).build({
-    failOnError: false,
+    // Building config
+    failOnError: false, // Do you want the build to fail if there are errors
 })
 
+// Write it to a file
+import fs from 'fs'
 
+fs.writeFileSync(__dirname + '/openapi.json', JSON.stringify(document, null, 2))
+```
 
+### The Output
+Now you end up with a beautiful document that looks like this.
+```json
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Documenation Example",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/users": {
+      "description": "Top level user path",
+      "get": {
+        "description": "Get users by name and date of birth",
+        "summary": "Search users",
+        "operationId": "getUsers",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dateOfBirth",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "dateOfBirth": {
+                        "type": "string",
+                        "format": "date"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "dateOfBirth"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "examples": {
+                  "singleUser": {
+                    "value": [
+                      {
+                        "id": 123,
+                        "name": "John Smith",
+                        "dateOfBirth": "1987-02-14"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Create a new user",
+        "summary": "Create user",
+        "operationId": "createUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "dateOfBirth": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": [
+                  "name",
+                  "dateOfBirth"
+                ]
+              },
+              "example": {
+                "name": "John Smith",
+                "dateOfBirth": "1987-02-14"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "dateOfBirth": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "dateOfBirth"
+                  ]
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "id": 123,
+                      "name": "John Smith",
+                      "dateOfBirth": "1987-02-14"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}": {
+      "description": "Top level user by ID path",
+      "get": {
+        "description": "Get a single user by their user ID",
+        "summary": "Get a single user",
+        "deprecated": true,
+        "operationId": "getUser",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "dateOfBirth": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "dateOfBirth"
+                  ]
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "id": 123,
+                      "name": "John Smith",
+                      "dateOfBirth": "1987-02-14"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
 ```
