@@ -9,6 +9,7 @@ import { ComponentFactory } from '@thequinndev/docolate/route-manager'
 
 const componentFactory = ComponentFactory({
     schemas: [
+        // Think of each of these like #/components/schemas/{Item}
         'Error',
         'ApiDocumentation',
         'User'
