@@ -60,7 +60,6 @@ const getUser = routeManager.endpoint({
 
 ```typescript
 // Include these endpoints into the group
-...
 const userGroup = routeManager.endpointGroup([
     getUsers,
     getUser
