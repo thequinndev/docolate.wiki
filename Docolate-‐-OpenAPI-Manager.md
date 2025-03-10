@@ -57,19 +57,26 @@ const getUser = routeManager.endpoint({
     }
 })
 ```
-
+First we set up the endpoint group
 ```typescript
 // Include these endpoints into the group
 const userGroup = routeManager.endpointGroup([
     getUsers,
     getUser
 ])
+```
+
+Then we set up the OpenAPIManager - for this example we will use version 3.0
+```typescript
 
 // Selecting version 3.0
 const userApiManager = OpenAPIManager({
     version: '3.0'
 })
 
+```
+
+```typescript
 // Pass in the endpoint group
 userApiManager.addEndpointGroup(userGroup, {
     paths: {
