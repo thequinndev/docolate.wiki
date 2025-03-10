@@ -76,8 +76,7 @@ const getUserById = routeManager.endpoint({
     method: 'get',
     accepts: {
         path: z.object({
-            // Used here
-            userId: userIdParameter
+            userId: userIdParameter// Used here <<<<----------
         })
     },
     returns: {
@@ -87,5 +86,24 @@ const getUserById = routeManager.endpoint({
         500: error500
     }
 })
+
+const searchUsers = routeManager.endpoint({
+    operationId: 'searchUsers',
+    path: '/users',
+    method: 'get',
+    accepts: {
+        query: z.object({
+            name: nameParameter,// Used here <<<<----------
+            description: userSchema.shape.description
+        }).partial(),
+    },
+    returns: {
+        200: userSchema.array(),
+        400: errorSchema.array(),
+        404: errorSchema.array(),
+        500: error500
+    }
+})
+
 
 ```
