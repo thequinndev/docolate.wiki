@@ -76,11 +76,13 @@ userApiManager.addEndpointGroup(userGroup, {
   getUser: {
     path: {
       description: "Get a single user by their user ID",
+      summary: "Get a single user"
     },
   },
   getUsers: {
     path: {
       description: "Get users by name and date of birth",
+      summary: "Search users"
     },
   }
 })
