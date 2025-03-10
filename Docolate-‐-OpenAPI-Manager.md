@@ -131,3 +131,5 @@ The ``annotations`` parameter is where you can annotate the operations in your g
 * **operations** - ``object`` - ``[optional]`` - A key value pair of your operation IDs to operation annotations
     * All metadata provided [here](https://swagger.io/specification/#operation-object) is included, **except for the following which are inferred from your zod schemas**:
         * operationId, parameters, requestBody, responses <-- These are excluded
+            * requestBody and responses are annotated separately
+        * example and examples are included and will become type safe
