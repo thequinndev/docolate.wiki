@@ -143,7 +143,7 @@ The ``annotations`` parameter is where you can annotate the operations in your g
 ## Compiling the OpenAPI spec file
 You might be reading this and wondering, how will this make a valid spec file? It's missing half the document.
 
-Up until now we have only dealt with the ``paths`` portion of the spec, and this is intentional. These are the functional portion of the API so they have been abstracted away from the spec file so they can be compiled in a more modular way.
+Up until now we have only dealt with the ``paths`` portion of the spec, and this is intentional. These are the functional portions of the API so they have been abstracted away from the spec file so they can be compiled in a more modular way.
 
 Consider these use cases
 * You have a very large spec file and want to break it down into more manageable pieces
