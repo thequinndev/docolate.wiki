@@ -1,5 +1,4 @@
 # The Route Manager
-> Not yet in npm
 ```
 npm i @thequinndev/docolate
 ```
