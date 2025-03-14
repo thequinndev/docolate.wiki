@@ -53,8 +53,11 @@ const updateUser = routeManager.endpoint({
 })
 
 ```
+### A note on union objects and properties
+https://github.com/thequinndev/docolate/wiki/Docolate-%E2%80%90-OpenAPIManager-%E2%80%90-A-note-on-union-objects-and-properties
+
 ### Important note on arrays
-This library doesn't currently support arrays AS component schemas. However, arrays OF component schemas are OK.
+This library doesn't support arrays AS component schemas. However, arrays OF component schemas are OK.
 ```typescript
 // Instead of:
 const entityArray = componentFactory.makeSchema(z.object(...).array(), 'Entity')
