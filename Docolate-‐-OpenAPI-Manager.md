@@ -13,6 +13,7 @@ const userApiManager = OpenAPIManager({
 })
 ```
 * **version** - ``'3.0' | '3.1'`` - the base OpenAPI version. This is used to infer the shape of the API documentation.
+> v2 is not currently supported
 
 ## Defining Documentation
 This module aims to completely abstract API documentation from the API implementation. This is why no metadata other than the zod schemas and the bare minimum declaration is provided for each endpoint.
