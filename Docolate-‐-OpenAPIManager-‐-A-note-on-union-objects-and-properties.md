@@ -1,5 +1,5 @@
 # A note on union objects and properties
-zod schemas that result in ``oneOf`` and ``anyOf`` will probably receive limited support by this library. If anything efforts will probably be made to condense generic zod schemas into a more uniform shape. The properties ``oneOf`` and ``anyOf`` are arguably anti-patterns as they produce unclear data structures that both the API and consumer have to deal with. The point of using zod as the schema engine is to take advantage of its parsing ability and for inferring and declaring _known_ data shapes. 
+zod schemas that result in ``oneOf`` and ``anyOf`` will probably receive limited support by this library. If anything efforts will probably be made to condense generic zod schemas into a more uniform shape. The properties ``oneOf`` and ``anyOf`` are arguably anti-patterns as they produce unclear data structures that both the API and consumer have to deal with. The point of using zod as the schema engine is to take advantage of its parsing ability and for inferring and declaring _known_ data shapes. When building your endpoints you should try to aim for a minimal schema structure that informs the consumer of the desired shape. Any more advanced or interesting schemas could be used in the API services themselves.
 
 ## Primitives
 Take ``z.string().or(z.number())`` as an example. At the consuming end, would you ever really want a value that could be either a string or a number? If you want to provide a string value that becomes a number then use ``z.coerce.number()``. Or simply just leave it as a string.
@@ -43,3 +43,6 @@ const CustomerEndpointSchema = customer.or(customer.array())
 // This allows for a uniform response
 const CustomerEndpointSchema = customer.array()
 ```
+
+## Backwards compatibility
+You may be using union types to allow for backwards compatibility for your API. This is probably a problem that's better solved by versioning. Alternatively you could leave the consumer-facing structure as it was and account for the old cases behind the scenes.
