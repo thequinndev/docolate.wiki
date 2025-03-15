@@ -5,7 +5,7 @@ zod schemas that result in ``oneOf`` and ``anyOf`` will probably receive limited
 Take ``z.string().or(z.number())`` as an example. At the consuming end, would you ever really want a value that could be either a string or a number? If you want to provide a string value that becomes a number then use ``z.coerce.number()``. Or simply just leave it as a string.
 
 ## Objects
-In the case of objects there is also other options.
+In the case of objects there are also these considerations.
 ### Multiple entities
 If you have an endpoint that could accept multiple ``user`` entities. Rather than using a zod ``or``, you might consider instead having 2 distinct endpoints. One for ``customer`` and one for ``employee``
 ```typescript
